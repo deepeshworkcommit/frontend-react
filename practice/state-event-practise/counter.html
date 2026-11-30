@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Counter Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        function CounterComponent({count,handleOnClick}){
+            return(
+                <>
+                    {count === 1 ? <button onClick={handleOnClick}>Clicked {count} time</button> : <button onClick={handleOnClick}>Clicked {count} times</button>}
+                    
+                </>
+            );
+        }
+        function App(){
+            const [count,setCount] = React.useState(0);
+            function handleOnClick(){
+                setCount(prev => prev+1);
+                console.log(`Clicked ${count} times`);
+            }
+            function handleReset(){
+                setCount(0);
+            }
+            return(
+                <>
+                    <CounterComponent count={count} handleOnClick={handleOnClick}/>
+                    <CounterComponent count={count} handleOnClick={handleOnClick}/>
+                    <button onClick={handleReset}>Reset</button>
+                </>
+            );
+        }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />)
+    </script>
+  </body>
+</html>
