@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <title>buttons</title>
+    <style>
+        .buttonOn{
+            border:none;
+            background-color: rgb(25,135,84);
+            padding:15px 25px;
+            color:white;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor:pointer;
+        }
+        .buttonOff{
+            border:none;
+            background-color: rgb(220,53,69);
+            padding:15px 25px;
+            color:white;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor:pointer;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        function App(){
+            const [isButtonOn, setIsButtonOn] = React.useState(true);
+            function handleClick(){
+                setIsButtonOn(!isButtonOn)
+            }
+            return(
+                <>
+                    {isButtonOn ? <button className="buttonOn" onClick={handleClick}>ON</button> : <button className="buttonOff" onClick={handleClick}>OFF</button> }
+                </>
+            );
+            
+            
+        }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

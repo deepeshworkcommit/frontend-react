@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Practice 2</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h2{
+            font-weight: 300;
+        }
+        input{
+            padding:10px 18px;
+            border-radius:5px;
+            border:1px solid grey;
+        }
+        .buttons{
+            margin-top:8px;   
+        }
+        .buttons button{
+            background-color: rgb(0,123,255);
+            border:none;
+            padding: 10px 16px;
+            margin:10px;
+            color:white;
+            border-radius: 5px;
+            cursor:pointer;
+        }   
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        function App(){
+            const [isClicked,setClick] = React.useState(false)
+            function handleClick(){
+                setClick(!isClicked)
+            }
+            return(
+                <>
+                    <div>
+                        <h2>Hello, Welcome!</h2>
+                        <input type="text" placeholder="Email"/><br/><br/>
+                        {isClicked ? <>
+                            <input type="text" placeholder="Password" /> 
+                        <button onClick={handleClick}>Hide</button>
+                        </>
+                        :  <>
+                                <input type="password" placeholder="Password" />
+                                <button onClick={handleClick}>Show</button>
+                            </>
+                        }  
+
+                    </div>
+                    <div className="buttons">
+                        <button>Login</button>
+                        <button>Sign Up</button>
+                    </div>
+                </>
+            )
+        }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

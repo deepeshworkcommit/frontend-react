@@ -67,6 +67,16 @@
         overflow: scroll;
         scrollbar-width: none;
       }
+      .chat-messages-container p{
+        text-align: center;
+        background-color: rgb(238,238,238);
+        padding:15px 20px;
+        border-radius:10px;
+        margin-right:10px;
+        margin-left:10px;
+        margin-bottom:20px;
+        max-width:300px;
+      }
     </style>
   </head>
   <body>
@@ -158,7 +168,7 @@
       function ChatMessages({chatMessages}) {
 
         const chatMessagesRef = React.useRef(null);
-
+        console.log(chatMessagesRef)
 
         React.useEffect(()=>{
           console.log("updated")
@@ -170,7 +180,8 @@
         },[chatMessages]);
         return (
           <div className="chat-messages-container" ref={chatMessagesRef}>
-            {chatMessages.map((chat) => {
+            {chatMessages.length === 0 ? <p>Welcome to the chatbot</p> :
+            (chatMessages.map((chat) => {
               return (
                 <ChatMessage
                   message={chat.message}
@@ -178,33 +189,13 @@
                   key={chat.id}
                 />
               );
-            })}
+            }))
+          }
           </div>
         );
       }
       function App() {
-        const [chatMessages, setChatMessage] = React.useState([
-          {
-            message: "Hello Chatbotty",
-            sender: "user",
-            id: "id1",
-          },
-          {
-            message: "Hello! how can I help you?",
-            sender: "robot",
-            id: "id2",
-          },
-          {
-            message: "todays date",
-            sender: "user",
-            id: "id3",
-          },
-          {
-            message: "Today is November 29",
-            sender: "robot",
-            id: "id4",
-          },
-        ]);
+        const [chatMessages, setChatMessage] = React.useState([]);
         //const [chatMessages,setChatMessage] = array;
         // const chatMessages = array[0];
         // const setChatMessage = array[1];
