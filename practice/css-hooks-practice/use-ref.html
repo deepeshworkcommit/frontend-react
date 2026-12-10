@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Use Ref</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        function App (){
+            const focusRef = React.useRef(null);
+            
+            function handleUseRefFocus(){
+                
+                focusRef.current.focus()
+            }
+            return(
+                <>
+                    <input type="text" ref={focusRef}/>
+                    <button onClick={handleUseRefFocus}>Focus</button>
+                </>
+            )
+        }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
